@@ -1,19 +1,49 @@
+
 #include <bits/stdc++.h>
 using namespace std;
 
-class node {
-    public:
+struct Node {
     int data;
-    node *left;
-    node *right;
+    Node *left;
+    Node *right;
 
-    node (int value) {
-        data = value;
-        left = nullptr;
-        right = nullptr;
+    Node(int val) {
+        data = val;
+        left = right = NULL;
     }
 };
 
-class bintree {
+Node* createTree() {
+    int x;
+    cin >> x;
 
-};
+    if (x == -1) {
+        return NULL;
+    }
+
+    Node *root = new Node(x);
+
+    root->left = createTree();
+    root->right = createTree();
+
+    return root;
+}
+
+void inorder(Node *root) {
+    if (root == NULL) {
+        return;
+    }
+
+    inorder(root->left);
+    cout << root->data << " ";
+    inorder(root->right);
+}
+
+int main() {
+    Node *root = createTree();
+
+    cout << "Inorder Traversal: ";
+    inorder(root);
+
+    return 0;
+}
